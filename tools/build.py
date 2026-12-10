@@ -154,6 +154,7 @@ home_body = f'''<main class="wrap">
 <div><p class="kicker">Motorcycle logbook · {min(years)}–{max(t["year"] for t in trips)}</p>
 <h1>Traveling Woodpecker</h1>
 <p class="dek">Every ride, country by country: the routes, the roads and the places in between.</p>
+<p class="why-link"><a href="/why-i-ride/">Why I ride →</a></p>
 <dl class="stats">{stat("Countries", len(ORDER))}{stat("Rides", len(done))}{stat("Days on the road", f"{known_days(done)}+")}{stat("Years", len(set(years)))}</dl></div>
 <img class="home-logo" src="/assets/logo-520.png" alt="Traveling Woodpecker logo: a woodpecker riding a dirt bike" width="520" height="511">
 </section>
@@ -175,6 +176,26 @@ home_body = f'''<main class="wrap">
 
 outputs = {os.path.join(HOME, 'index.html'): page(
     'Traveling Woodpecker', 'A motorcycle logbook: every ride, country by country.', None, home_body)}
+
+WHY = [
+    'When people ask why I ride, I give the easy answers: it’s simple to park, economical, and practical. All true, and none of it the reason. Nobody takes the long way home for efficiency. I ride because it turns an ordinary day into an adventure.',
+    'In a car I watch the world through glass. On a motorcycle I’m part of it. I feel the air cool in the valleys and smell the rain before it arrives, and a road I’ve traveled a hundred times becomes new because I’m finally experiencing it.',
+    'Riding demands my full attention, and that is a gift. The worries I carried into the garage have to wait, and when I return they seem smaller. I come home alert and calm at the same time.',
+    'There is nothing between me and the world on a bike, and that exposure keeps me humble and present. It’s where the verb form of adventure lives for me: I face a fear, prepare as well as I can, and let go of controlling the outcome. Courage isn’t recklessness, and no one ever feels completely ready. The hardest part is always the first step.',
+    'On the bike I’m fully myself. Life gently pushes us toward sameness, and the road loosens that. Caring for the machine teaches me patience. It tells me what it needs if I listen, and good work, like a good relationship or career, can’t be rushed. That quiet time helps me know myself, and my relationships with others depend on that. It also keeps me from taking myself too seriously.',
+    'Most of my riding is solitary but rarely lonely. A stranger lowers a hand in passing, and in that small wave we share something real.',
+    'Above all, riding shapes how I see. Approach life as dull and it becomes dull. Approach it with curiosity and it stays full of wonder. As I grow older, I see how brief life is, and I find that freeing. I’d rather keep a childlike appreciation than grow cynical.',
+    'So I keep dreaming of roads. I travel light and let the day unfold. Then I end it with a relaxing dinner at a comfortable hotel, the road behind me. I enjoy that contrast, the openness of the journey and the comfort of arrival. Both are why I ride.',
+]
+why_body = ('<main class="wrap why"><p class="crumbs"><a href="/">Home</a> / Why I ride</p>'
+    '<h1>Why I Ride</h1>'
+    '<div class="def"><p class="def-word"><em>Ad·ven·ture</em></p>'
+    '<p><em>(noun)</em> An event or experience that expands, shifts, or alters your perspective or perception of your inner self or the outer world.</p>'
+    '<p><em>(verb)</em> To put yourself in situations, challenge an inner fear, and let go of trying to control the outcome and wonder what surprises may appear.</p></div>'
+    + ''.join(f'<p>{e(x)}</p>' for x in WHY)
+    + '<p class="signoff">Cheers!</p><p class="backlink"><a href="/">← Back to the logbook</a></p></main>')
+outputs[os.path.join(HOME, 'why-i-ride', 'index.html')] = page(
+    'Why I Ride · Traveling Woodpecker', 'Why I ride: adventure, attention, and the road.', None, why_body)
 
 # ---------- countries ----------
 for s in ORDER:

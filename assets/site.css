@@ -226,3 +226,14 @@ section[aria-labelledby="map-h"],section[aria-labelledby="c-h"]{padding:30px 0}
 .futures .future p{font-size:14px;line-height:1.45}
 .futures .future .lk{padding:5px 12px;font-size:13px}
 @media (max-width:640px){.futures{grid-template-columns:1fr}}
+
+.why-link{margin:-18px 0 26px;font-family:var(--ui);font-size:16px}
+.why-link a{color:var(--pine);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.why-link a:hover{color:var(--pine-dk)}
+.why{max-width:720px;padding-top:28px;padding-bottom:60px}
+.why h1{font-family:var(--display);font-size:clamp(36px,5vw,52px);letter-spacing:-.02em;margin:10px 0 24px}
+.why p{font-size:19px;line-height:1.7;margin:0 0 18px}
+.why .def{border-left:3px solid var(--pine);padding:4px 0 4px 20px;margin:0 0 32px;color:var(--muted)}
+.why .def p{font-size:17px;margin:0 0 8px}
+.why .def-word{font-family:var(--display);font-size:22px!important;color:var(--ink)}
+.why .signoff{font-family:var(--display);font-size:22px;margin-top:26px}
