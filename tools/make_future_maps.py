@@ -1,0 +1,154 @@
+import json, math, sys, os
+from shapely.geometry import shape, box, LineString, Polygon, MultiPolygon
+from shapely.ops import unary_union
+
+NE = '/home/claude/ne/'
+W, H = 600, 320
+PAD = 18
+
+def load(fn):
+    return json.load(open(NE + fn))['features']
+
+C10 = load('ne_10m_admin_0_countries.geojson')
+A1 = load('ne_50m_admin_1_states_provinces_lakes.geojson')
+
+PLANS = {
+ 'european-alps': dict(src='c10', countries=['DEU','AUT','ITA','CHE','LIE','FRA','SVN'], borders=True, route=[
+   ('Munich',11.58,48.14),(None,12.45,47.86),(None,12.80,47.32),(None,12.84,47.07),('Lienz',12.77,46.83),
+   (None,12.14,46.54),(None,12.05,46.48),(None,11.81,46.49),(None,11.76,46.51),('Schlanders',10.77,46.63),
+   (None,10.45,46.53),(None,10.42,46.60),(None,10.14,46.54),(None,10.02,46.41),(None,9.95,46.75),('Chur',9.53,46.85),
+   (None,8.67,46.66),('Andermatt',8.59,46.64),(None,8.41,46.57),(None,8.33,46.56),(None,8.45,46.73),(None,8.59,46.64),
+   (None,8.57,46.56),(None,8.79,46.17),(None,8.70,46.06),('Menaggio',9.24,46.02),(None,9.37,46.13),(None,9.87,46.17),
+   (None,10.37,46.47),(None,10.45,46.53),(None,11.16,46.67),('Bolzano',11.35,46.50),(None,11.16,46.67),(None,11.10,46.90),
+   (None,10.93,47.10),(None,11.10,47.49),(None,11.58,48.14)],
+   labels={'Munich':'r','Lienz':'r','Schlanders':'b','Chur':'t','Andermatt':'l','Menaggio':'b','Bolzano':'r'}),
+ 'appalachian-backroads': dict(src='a1', countries=['USA'], borders=True, route=[
+   ('Athens',-82.10,39.33),(None,-82.41,39.54),(None,-82.54,39.43),(None,-82.23,39.58),(None,-82.10,39.33),
+   (None,-81.45,39.42),('Parkersburg',-81.56,39.27),(None,-81.08,38.46),(None,-81.10,38.05),(None,-80.45,37.80),
+   ('The Greenbrier',-80.30,37.80),(None,-80.89,37.67),(None,-81.31,37.32),(None,-81.58,37.43),(None,-82.10,37.28),
+   ('Wise',-82.58,36.98),(None,-83.32,36.84),(None,-83.21,36.53),(None,-83.01,36.41),(None,-82.78,36.87),(None,-82.58,36.98),
+   (None,-82.58,36.64),(None,-81.79,36.63),(None,-81.36,36.62),(None,-81.51,36.83),('Tazewell',-81.52,37.11),
+   (None,-81.22,37.27),(None,-80.81,37.33),(None,-80.11,37.50),(None,-80.00,37.79),('Hot Springs',-79.82,38.00),
+   (None,-79.79,38.05),(None,-79.58,38.41),(None,-79.37,38.83),('Elkins',-79.85,38.93),(None,-80.23,38.99),
+   (None,-81.56,39.27),(None,-82.10,39.33)],
+   labels={'Athens':'l','Parkersburg':'r','The Greenbrier':'b','Wise':'l','Tazewell':'b','Hot Springs':'r','Elkins':'r'}),
+ 'scotland': dict(src='c10', countries=['GBR','IRL'], borders=False, route=[
+   ('Inverness',-4.22,57.48),(None,-5.07,57.58),(None,-5.50,57.40),(None,-5.81,57.43),(None,-5.65,57.52),('Torridon',-5.52,57.55),
+   (None,-5.30,57.60),(None,-5.69,57.73),(None,-5.60,57.77),('Ullapool',-5.16,57.90),(None,-5.24,58.15),(None,-5.20,58.24),
+   (None,-5.10,58.26),(None,-5.16,58.35),('Durness',-4.75,58.57),(None,-4.42,58.48),(None,-4.24,58.53),(None,-3.52,58.59),
+   (None,-3.37,58.67),("John o' Groats",-3.07,58.64),(None,-3.09,58.44),(None,-3.65,58.12),('Dornoch',-4.03,57.88),
+   (None,-4.22,57.48),(None,-3.61,57.33),(None,-3.38,57.25),('Braemar',-3.40,57.01),(None,-3.42,56.88),(None,-3.34,56.59),
+   (None,-2.71,56.50),('St Andrews',-2.80,56.34)],
+   labels={'Inverness':'b','Torridon':'l','Ullapool':'l','Durness':'t','John o\' Groats':'t','Dornoch':'r','Braemar':'r','St Andrews':'r'}),
+ 'canadian-rockies': dict(src='a1', countries=['CAN','USA'], borders=True, route=[
+   ('Vancouver',-123.12,49.28),(None,-123.15,49.70),(None,-122.96,50.12),(None,-122.80,50.32),('Lillooet',-121.94,50.69),
+   (None,-121.32,50.81),(None,-120.33,50.67),(None,-120.04,51.65),(None,-119.29,52.10),(None,-119.27,52.83),(None,-119.15,53.04),
+   ('Jasper',-118.08,52.87),(None,-117.23,52.22),(None,-116.52,51.97),(None,-116.18,51.43),('Banff',-115.57,51.18),
+   (None,-115.92,51.26),(None,-116.05,51.03),('Radium',-116.07,50.62),(None,-116.03,50.51),(None,-115.82,50.16),
+   (None,-115.77,49.51),('Fernie',-115.06,49.50),(None,-114.88,49.73),(None,-114.45,49.63),(None,-114.24,50.53),
+   (None,-114.99,50.59),(None,-115.15,50.93),(None,-115.36,51.09),(None,-116.18,51.43),(None,-116.48,51.40),(None,-116.96,51.30),
+   (None,-117.52,51.30),('Revelstoke',-118.20,51.00),(None,-118.98,50.84),(None,-119.27,50.27),('Kelowna',-119.50,49.89),
+   (None,-119.59,49.49),(None,-119.55,49.18),('Osoyoos',-119.47,49.03),(None,-119.83,49.20),(None,-120.51,49.46),
+   (None,-120.79,49.06),(None,-121.44,49.38),(None,-123.12,49.28)],
+   labels={'Vancouver':'b','Lillooet':'l','Jasper':'r','Banff':'r','Radium':'l','Fernie':'r','Revelstoke':'l','Kelowna':'l','Osoyoos':'b'}),
+ 'japan-kyushu': dict(src='c10', countries=['JPN'], borders=False, ferry=[(23,24)], route=[
+   ('Fukuoka',130.40,33.59),(None,130.94,33.32),(None,131.24,33.16),(None,131.24,33.08),('Kurokawa',131.14,33.08),
+   (None,131.07,32.99),(None,131.05,32.88),(None,131.12,32.82),('Takachiho',131.31,32.71),(None,131.63,32.42),
+   ('Miyazaki',131.43,31.91),(None,131.47,31.80),(None,131.47,31.65),(None,130.85,31.38),(None,130.66,31.58),
+   ('Kagoshima',130.56,31.60),('Ibusuki',130.63,31.24),(None,130.44,31.37),('Kirishima',130.85,31.86),(None,130.83,32.04),
+   (None,130.76,32.21),(None,130.60,32.51),('Kumamoto',130.71,32.80),(None,130.37,32.79),('Unzen',130.26,32.74),
+   (None,130.05,32.84),(None,129.99,33.10),(None,130.30,33.25),(None,130.40,33.59)],
+   labels={'Fukuoka':'t','Kurokawa':'r','Takachiho':'r','Miyazaki':'r','Kagoshima':'l','Ibusuki':'b','Kirishima':'l','Kumamoto':'t','Unzen':'b'}),
+ 'new-zealand': dict(src='c10', countries=['NZL'], borders=False, route=[
+   ('Christchurch',172.64,-43.53),(None,171.93,-43.34),(None,171.56,-42.94),(None,171.21,-42.45),('Hokitika',170.97,-42.72),
+   (None,170.81,-42.90),(None,170.18,-43.39),(None,170.02,-43.47),('Haast',169.04,-43.88),(None,169.35,-44.10),
+   (None,169.23,-44.23),('Wanaka',169.13,-44.70),(None,169.01,-44.87),(None,168.83,-44.94),('Queenstown',168.66,-45.03),
+   (None,168.72,-45.33),(None,168.24,-45.67),('Te Anau',167.72,-45.41),('Milford Sound',167.93,-44.67),(None,167.72,-45.41),
+   (None,168.24,-45.67),(None,168.72,-45.33),(None,168.66,-45.03),(None,169.20,-45.04),(None,169.50,-44.58),
+   (None,169.97,-44.49),(None,170.10,-44.26),('Lake Tekapo',170.48,-44.00),(None,170.83,-44.10),(None,171.24,-44.09),
+   (None,172.64,-43.53)],
+   labels={'Christchurch':'r','Hokitika':'l','Haast':'l','Wanaka':'r','Queenstown':'b','Te Anau':'l','Milford Sound':'l','Lake Tekapo':'r'}),
+}
+
+def fit(route):
+    xs=[p[1] for p in route]; ys=[p[2] for p in route]
+    lat0=(min(ys)+max(ys))/2; k=math.cos(math.radians(lat0))
+    x0,x1=min(xs)*k,max(xs)*k; y0,y1=min(ys),max(ys)
+    w,h=x1-x0,y1-y0
+    # margin for labels
+    mx,my=w*0.22+0.05,h*0.16+0.05
+    x0-=mx;x1+=mx;y0-=my;y1+=my;w,h=x1-x0,y1-y0
+    if w/h < W/H:
+        nw=h*W/H; x0-=(nw-w)/2; x1=x0+nw
+    else:
+        nh=w*H/W; y0-=(nh-h)/2; y1=y0+nh
+    s=W/(x1-x0)
+    return k,x0,y1,s,(x0/k,y0,x1/k,y1)
+
+def path(geom,P):
+    out=[]
+    polys=[geom] if geom.geom_type=='Polygon' else list(getattr(geom,'geoms',[]))
+    for pg in polys:
+        if pg.geom_type!='Polygon' or pg.is_empty: continue
+        for ring in [pg.exterior]+list(pg.interiors):
+            pts=[P(x,y) for x,y in ring.coords]
+            if len(pts)<3: continue
+            out.append('M'+'L'.join(f'{a:.1f},{b:.1f}' for a,b in pts)+'Z')
+    return ''.join(out)
+
+def lines(geom,P):
+    out=[]
+    gs=[geom] if geom.geom_type in('LineString','LinearRing') else list(getattr(geom,'geoms',[]))
+    for g in gs:
+        if g.geom_type not in('LineString','LinearRing'): continue
+        pts=[P(x,y) for x,y in g.coords]
+        out.append('M'+'L'.join(f'{a:.1f},{b:.1f}' for a,b in pts))
+    return ''.join(out)
+
+def build(slug,cfg):
+    r=cfg['route'];k,x0,ytop,s,bb=fit(r)
+    P=lambda lon,lat:((lon*k-x0)*s,(ytop-lat)*s)
+    win=box(bb[0]-1,bb[1]-1,bb[2]+1,bb[3]+1)
+    tol=(bb[2]-bb[0])/W*0.6
+    feats=[f for f in C10 if f['properties'].get('ADM0_A3') in cfg['countries'] or f['properties'].get('ISO_A3') in cfg['countries']]
+    land=unary_union([shape(f['geometry']).intersection(win) for f in feats]).simplify(tol)
+    bord=''
+    if cfg.get('borders'):
+        if cfg['src']=='a1':
+            subs=[shape(f['geometry']).intersection(win) for f in A1 if f['properties'].get('adm0_a3') in cfg['countries']]
+        else:
+            subs=[shape(f['geometry']).intersection(win) for f in feats]
+        bl=[]
+        for g in subs:
+            if g.is_empty: continue
+            b=g.boundary.difference(land.boundary.buffer(tol*1.5))
+            bl.append(b.simplify(tol))
+        bord=''.join(lines(b,P) for b in bl if not b.is_empty)
+    pts=[P(lon,lat) for _,lon,lat in r]
+    ferry=set()
+    for a,b in cfg.get('ferry',[]): ferry.add(a)
+    segs=[];cur=[pts[0]]
+    for i in range(1,len(pts)):
+        if i-1 in ferry:
+            segs.append(('r',cur));segs.append(('f',[pts[i-1],pts[i]]));cur=[pts[i]]
+        else: cur.append(pts[i])
+    segs.append(('r',cur))
+    rp=''.join(f'<path class="rt{" fy" if t=="f" else ""}" d="M'+'L'.join(f'{a:.1f},{b:.1f}' for a,b in seg)+'"/>' for t,seg in segs)
+    dots='';labs=''
+    seen=set()
+    for (name,lon,lat) in r:
+        if not name or name in seen: continue
+        seen.add(name);x,y=P(lon,lat);pos=cfg['labels'].get(name,'r')
+        dots+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4"/>'
+        dx,dy,anc={'r':(8,4,'start'),'l':(-8,4,'end'),'t':(0,-9,'middle'),'b':(0,17,'middle')}[pos]
+        labs+=f'<text x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="{anc}">{name.replace("&","&amp;").replace(chr(39),"&#8217;")}</text>'
+    svg=(f'<svg class="fmap" viewBox="0 0 {W} {H}" role="img" aria-label="Route map">'
+         f'<path class="ld" d="{path(land,P)}"/>'
+         +(f'<path class="bd" d="{bord}"/>' if bord else '')
+         +rp+f'<g class="st">{dots}</g><g class="lb">{labs}</g></svg>')
+    return svg
+
+out={}
+for slug,cfg in PLANS.items():
+    out[slug]=build(slug,cfg);print(slug,len(out[slug]))
+json.dump(out,open('/home/claude/maps/future_maps.json','w'))

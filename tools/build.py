@@ -144,7 +144,17 @@ for s in ORDER:
     cards.append(f'<a class="ccard" href="{href(s)}">{silhouette(s, "")}<h3>{e(C[s]["name"])}</h3>'
                  f'<p>{n} ride{"s" if n != 1 else ""} · {span}</p></a>')
 
-fut = ''.join(f'<div class="future"><p class="kicker">Plan {i}</p><h3>{e(x["title"])}</h3>'
+FMAPS = json.load(open(os.path.join(HOME, 'data', 'future_maps.json'), encoding='utf8')) if os.path.exists(os.path.join(HOME, 'data', 'future_maps.json')) else {}
+
+
+def fmap(x):
+    m = FMAPS.get(x.get('url', '').split('/')[2] if x.get('url', '').startswith('/plans/') else '')
+    if not m:
+        return ''
+    return f'<a class="fmap-a" href="{e(x["url"])}" target="_blank" rel="noopener">{m}</a>' if x.get('url') else m
+
+
+fut = ''.join(f'<div class="future"><p class="kicker">Plan {i}</p><h3>{e(x["title"])}</h3>' + fmap(x)
               + (f'<p>{e(x["note"])}</p>' if x.get('note') else '')
               + (f'<p style="margin-top:14px"><a class="lk" style="background:#fff;color:var(--pine)" href="{e(x["url"])}" target="_blank" rel="noopener">Day-by-day plan (PDF)</a></p>' if x.get('url') else '') + '</div>'
               for i, x in enumerate(data.get('future', []), 1))
