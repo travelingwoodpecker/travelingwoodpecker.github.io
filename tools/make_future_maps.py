@@ -33,10 +33,10 @@ PLANS = {
    (None,-79.37,38.83),('Elkins',-79.85,38.93),(None,-79.98,38.71),(None,-80.10,38.27),(None,-80.27,38.20),
    (None,-80.53,38.22),(None,-80.85,38.28),('Fayetteville',-81.10,38.05),(None,-81.12,38.12),(None,-81.19,38.17),
    (None,-81.08,38.46),('Parkersburg',-81.56,39.27),(None,-81.45,39.42),('Athens',-82.10,39.33),(None,-82.41,39.54),
-   (None,-82.54,39.43),(None,-82.23,39.58),(None,-82.10,39.33),(None,-82.98,39.33),(None,-83.61,39.20),
-   (None,-84.51,39.10),('Indianapolis',-86.16,39.77)],
+   (None,-82.54,39.43),(None,-82.23,39.58),(None,-82.10,39.33),
+   (None,-82.64,39.05),(None,-82.99,38.73),(None,-83.75,38.65),(None,-84.25,38.21),('Lexington',-84.50,38.04),(None,-85.47,37.81),(None,-85.74,37.57),(None,-85.91,36.99),(None,-86.78,36.16)],
    labels={'Nashville':'b','Knoxville':'b','Wise':'l','Tazewell':'b','The Greenbrier':'b','Hot Springs':'r',
-           'Elkins':'r','Fayetteville':'l','Parkersburg':'r','Athens':'t','Indianapolis':'t'}),
+           'Elkins':'r','Fayetteville':'l','Parkersburg':'r','Athens':'t','Lexington':'l'}),
  'scotland': dict(src='c10', countries=['GBR','IRL'], borders=False, route=[
    ('Inverness',-4.22,57.48),(None,-5.07,57.58),(None,-5.50,57.40),(None,-5.81,57.43),(None,-5.65,57.52),('Torridon',-5.52,57.55),
    (None,-5.30,57.60),(None,-5.69,57.73),(None,-5.60,57.77),('Ullapool',-5.16,57.90),(None,-5.24,58.15),(None,-5.20,58.24),
