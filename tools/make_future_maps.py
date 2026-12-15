@@ -57,6 +57,15 @@ PLANS = {
    ('Grand Forks',-118.44,49.03),(None,-118.68,49.10),(None,-119.05,49.05),(None,-119.47,49.03),(None,-119.83,49.20),
    ('Princeton',-120.51,49.46),(None,-120.79,50.11),(None,-121.35,50.42),(None,-121.58,50.23),(None,-121.56,50.08),(None,-121.44,49.87),(None,-121.43,49.56),('Hope',-121.44,49.38),(None,-121.77,49.24),(None,-122.20,49.16),(None,-122.31,49.13),(None,-123.12,49.28)],
    labels={'Vancouver':'b','Lillooet':'l','Clearwater':'l','Valemount':'l','Jasper':'r','Banff':'r','Kimberley':'r','Kaslo':'r','Grand Forks':'b','Princeton':'r','Hope':'l'}),
+ 'bc-short': dict(src='a1', countries=['CAN','USA'], borders=True, route=[
+   ('Vancouver',-123.12,49.28),(None,-123.14,49.30),(None,-123.27,49.37),(None,-123.15,49.70),(None,-122.96,50.12),(None,-122.80,50.32),
+   ('Lillooet',-121.94,50.69),(None,-121.32,50.81),(None,-121.40,51.30),(None,-120.21,51.43),('Clearwater',-120.04,51.65),(None,-120.03,51.96),
+   (None,-120.04,51.65),('Kamloops',-120.33,50.67),(None,-119.68,50.82),(None,-119.28,50.70),(None,-119.14,50.55),(None,-119.27,50.27),
+   ('Kelowna',-119.50,49.89),(None,-119.59,49.49),(None,-119.83,49.20),(None,-120.51,49.46),('Merritt',-120.79,50.11),(None,-120.81,50.49),
+   (None,-121.28,50.72),(None,-121.32,50.81),(None,-121.31,50.77),(None,-121.35,50.42),(None,-121.58,50.23),(None,-121.56,50.08),
+   (None,-121.44,49.87),(None,-121.43,49.56),('Hope',-121.44,49.38),(None,-121.77,49.24),(None,-121.78,49.30),(None,-121.77,49.24),
+   (None,-122.20,49.16),(None,-122.31,49.13),(None,-123.12,49.28)],
+   labels={'Vancouver':'b','Lillooet':'l','Clearwater':'r','Kamloops':'r','Kelowna':'r','Merritt':'r','Hope':'b'}),
  'japan-kyushu': dict(src='c10', countries=['JPN'], borders=False, ferry=[(23,24)], route=[
    ('Fukuoka',130.40,33.59),(None,130.94,33.32),(None,131.24,33.16),(None,131.24,33.08),('Kurokawa',131.14,33.08),
    (None,131.07,32.99),(None,131.05,32.88),(None,131.12,32.82),('Takachiho',131.31,32.71),(None,131.63,32.42),
