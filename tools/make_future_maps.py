@@ -55,8 +55,8 @@ PLANS = {
    (None,-115.77,49.51),(None,-116.23,49.04),(None,-116.51,49.10),(None,-116.82,49.70),(None,-116.91,49.62),
    ('Kaslo',-116.91,49.91),(None,-117.36,49.99),(None,-117.37,49.99),(None,-117.39,49.75),(None,-117.66,49.32),
    ('Grand Forks',-118.44,49.03),(None,-118.68,49.10),(None,-119.05,49.05),(None,-119.47,49.03),(None,-119.83,49.20),
-   ('Princeton',-120.51,49.46),(None,-120.85,49.07),(None,-121.44,49.38),(None,-123.12,49.28)],
-   labels={'Vancouver':'b','Lillooet':'l','Clearwater':'l','Valemount':'l','Jasper':'r','Banff':'r','Kimberley':'r','Kaslo':'r','Grand Forks':'b','Princeton':'b'}),
+   ('Princeton',-120.51,49.46),(None,-120.79,50.11),(None,-121.35,50.42),(None,-121.58,50.23),(None,-121.56,50.08),(None,-121.44,49.87),(None,-121.43,49.56),('Hope',-121.44,49.38),(None,-121.77,49.24),(None,-122.20,49.16),(None,-122.31,49.13),(None,-123.12,49.28)],
+   labels={'Vancouver':'b','Lillooet':'l','Clearwater':'l','Valemount':'l','Jasper':'r','Banff':'r','Kimberley':'r','Kaslo':'r','Grand Forks':'b','Princeton':'r','Hope':'l'}),
  'japan-kyushu': dict(src='c10', countries=['JPN'], borders=False, ferry=[(23,24)], route=[
    ('Fukuoka',130.40,33.59),(None,130.94,33.32),(None,131.24,33.16),(None,131.24,33.08),('Kurokawa',131.14,33.08),
    (None,131.07,32.99),(None,131.05,32.88),(None,131.12,32.82),('Takachiho',131.31,32.71),(None,131.63,32.42),
