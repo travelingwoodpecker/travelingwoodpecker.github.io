@@ -66,6 +66,22 @@ PLANS = {
    (None,-121.44,49.87),(None,-121.43,49.56),('Hope',-121.44,49.38),(None,-121.77,49.24),(None,-121.78,49.30),(None,-121.77,49.24),
    (None,-122.20,49.16),(None,-122.31,49.13),(None,-123.12,49.28)],
    labels={'Vancouver':'b','Lillooet':'l','Clearwater':'r','Kamloops':'r','Kelowna':'r','Merritt':'r','Hope':'b'}),
+ 'central-coast': dict(src='a1', countries=['USA'], borders=False, route=[
+   ('Los Angeles',-118.37,33.93),(None,-118.50,34.01),(None,-118.60,34.09),(None,-118.61,34.17),(None,-118.81,34.15),
+   (None,-118.87,34.04),(None,-119.06,34.09),(None,-119.20,34.17),('Ventura',-119.26,34.25),
+   (None,-119.25,34.45),(None,-119.33,34.65),(None,-119.48,34.83),(None,-119.55,34.92),(None,-119.40,35.06),(None,-119.46,35.14),
+   (None,-119.62,35.31),(None,-120.00,35.32),(None,-120.36,35.37),(None,-120.52,35.52),('Paso Robles',-120.69,35.63),
+   (None,-120.86,35.66),(None,-120.81,35.57),(None,-120.89,35.44),(None,-120.85,35.37),(None,-120.83,35.31),(None,-120.66,35.28),
+   (None,-120.60,35.20),(None,-120.59,35.12),(None,-120.57,34.97),('Orcutt',-120.44,34.87),
+   (None,-120.28,34.74),(None,-120.30,34.63),(None,-120.19,34.61),(None,-120.14,34.60),(None,-120.12,34.67),(None,-120.29,34.86),
+   (None,-120.25,35.00),(None,-120.43,34.95),(None,-120.44,34.87),
+   (None,-120.50,34.75),(None,-120.46,34.64),(None,-120.40,34.65),(None,-120.30,34.63),(None,-120.35,34.60),(None,-120.47,34.60),
+   (None,-120.50,34.51),(None,-120.47,34.60),(None,-120.30,34.63),(None,-120.28,34.74),(None,-120.44,34.87),
+   (None,-120.28,34.74),(None,-120.12,34.67),(None,-119.98,34.74),(None,-119.93,34.70),(None,-120.08,34.61),('Buellton',-120.19,34.61),
+   (None,-120.12,34.67),(None,-120.14,34.60),(None,-120.17,34.53),(None,-120.22,34.47),(None,-120.07,34.46),(None,-120.22,34.47),(None,-120.19,34.61),
+   (None,-120.08,34.61),(None,-119.84,34.53),(None,-119.70,34.43),(None,-119.52,34.40),(None,-119.48,34.37),(None,-119.29,34.28),
+   (None,-118.76,34.15),(None,-118.80,34.01),(None,-118.68,34.03),(None,-118.50,34.01),(None,-118.37,33.93)],
+   labels={'Los Angeles':'r','Ventura':'r','Paso Robles':'r','Orcutt':'l','Buellton':'b'}),
  'japan-kyushu': dict(src='c10', countries=['JPN'], borders=False, ferry=[(23,24)], route=[
    ('Fukuoka',130.40,33.59),(None,130.94,33.32),(None,131.24,33.16),(None,131.24,33.08),('Kurokawa',131.14,33.08),
    (None,131.07,32.99),(None,131.05,32.88),(None,131.12,32.82),('Takachiho',131.31,32.71),(None,131.63,32.42),
@@ -166,4 +182,4 @@ def build(slug,cfg):
 out={}
 for slug,cfg in PLANS.items():
     out[slug]=build(slug,cfg);print(slug,len(out[slug]))
-json.dump(out,open('/home/claude/maps/future_maps.json','w'))
+json.dump(out,open(sys.argv[1] if len(sys.argv)>1 else '/home/claude/maps/future_maps.json','w'))
