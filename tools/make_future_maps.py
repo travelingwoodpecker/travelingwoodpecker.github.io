@@ -91,6 +91,18 @@ PLANS = {
    ('Green River',-110.16,38.99),(None,-109.83,38.95),(None,-109.55,38.57),(None,-109.70,38.62),(None,-109.74,38.47),(None,-109.80,38.55),
    (None,-109.82,38.31),(None,-109.82,38.47),(None,-109.62,38.66),(None,-109.55,38.57)],
    labels={'Moab':'r','Bluff':'r','Mexican Hat':'b','Hanksville':'r','Boulder':'r','Escalante':'b','Torrey':'t','Green River':'t'}),
+ 'socal-desert-wine-golf': dict(src='a1', countries=['USA'], borders=True, route=[
+   ('Los Angeles',-118.37,33.92),(None,-117.75,33.63),(None,-117.63,33.75),(None,-117.57,33.87),(None,-117.45,33.75),
+   ('Temecula',-117.15,33.49),(None,-117.05,33.55),(None,-117.10,33.53),(None,-117.15,33.49),(None,-117.08,33.37),
+   (None,-116.86,33.36),(None,-116.76,33.24),(None,-116.67,33.11),('Julian',-116.60,33.08),(None,-116.57,32.95),
+   (None,-116.42,32.87),(None,-116.57,32.95),(None,-116.60,33.08),(None,-116.54,33.07),(None,-116.36,33.15),
+   ('Borrego Springs',-116.38,33.24),(None,-116.52,33.21),(None,-116.63,33.28),(None,-116.86,33.44),(None,-116.67,33.56),
+   (None,-116.58,33.61),(None,-116.38,33.72),('La Quinta',-116.31,33.68),(None,-116.22,33.72),(None,-116.08,33.57),
+   (None,-115.82,33.73),(None,-115.93,33.93),(None,-116.17,34.01),('Joshua Tree',-116.31,34.13),(None,-116.48,33.96),
+   (None,-116.38,33.72),(None,-116.31,33.68),(None,-116.55,33.83),(None,-116.88,33.93),('Idyllwild',-116.72,33.74),
+   (None,-116.72,33.70),(None,-116.97,33.75),(None,-117.15,33.49),(None,-117.33,33.67),(None,-117.66,33.50),
+   (None,-117.70,33.47),('Laguna Beach',-117.78,33.54),(None,-118.00,33.66),(None,-118.37,33.92)],
+   labels={'Los Angeles':'l','Temecula':'b','Julian':'l','Borrego Springs':'r','La Quinta':'b','Joshua Tree':'t','Idyllwild':'t','Laguna Beach':'l'}),
  'japan-kyushu': dict(src='c10', countries=['JPN'], borders=False, ferry=[(23,24)], route=[
    ('Fukuoka',130.40,33.59),(None,130.94,33.32),(None,131.24,33.16),(None,131.24,33.08),('Kurokawa',131.14,33.08),
    (None,131.07,32.99),(None,131.05,32.88),(None,131.12,32.82),('Takachiho',131.31,32.71),(None,131.63,32.42),
