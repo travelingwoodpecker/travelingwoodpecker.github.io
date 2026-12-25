@@ -101,8 +101,8 @@ PLANS = {
    ('Borrego Springs',-116.38,33.24),(None,-116.52,33.21),(None,-116.63,33.28),(None,-116.86,33.44),(None,-116.67,33.56),
    (None,-116.58,33.61),(None,-116.38,33.72),('La Quinta',-116.31,33.68),(None,-116.38,33.72),(None,-116.55,33.83),
    (None,-116.65,33.92),(None,-116.88,33.93),('Idyllwild',-116.72,33.74),(None,-116.72,33.70),(None,-116.97,33.75),
-   ('Temecula',-117.15,33.49),(None,-117.33,33.67),(None,-117.50,33.60),(None,-117.60,33.55),(None,-117.60,33.63),
-   (None,-117.65,33.67),(None,-117.70,33.62),(None,-117.76,33.57),(None,-117.78,33.54),(None,-117.90,33.60),
+   ('Temecula',-117.15,33.49),(None,-117.33,33.67),(None,-117.50,33.60),(None,-117.66,33.50),(None,-117.70,33.46),
+   (None,-117.78,33.54),(None,-117.90,33.60),
    (None,-118.00,33.66),(None,-118.15,33.75),(None,-118.30,33.80),(None,-118.37,33.92)],
    labels={'Los Angeles':'l','Laguna Beach':'l','Carlsbad':'l','Julian':'l','Jacumba':'b','Borrego Springs':'r','La Quinta':'b','Idyllwild':'t','Temecula':'b'}),
  'japan-kyushu': dict(src='c10', countries=['JPN'], borders=False, ferry=[(23,24)], route=[
